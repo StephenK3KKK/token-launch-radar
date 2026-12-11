@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <p class="kicker">MAKE.FUN · TOKEN-RADAR-01 · SNAPSHOT <span id="asof">—</span></p>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Which protocol with no token recorded yet would be worth the most if it launched one — and exactly what to do to farm it.</p>
+    </div>
+    <dl class="stats">
+      <div><dt>Ranked</dt><dd id="st-rows">—</dd></div>
+      <div><dt>Watchlist</dt><dd id="st-watch">—</dd></div>
+      <div><dt>Total implied</dt><dd id="st-total">—</dd></div>
+      <div><dt>Median multiple</dt><dd id="st-mult">—</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="model" aria-label="How the value is worked out">
+    <h2>How the value is worked out</h2>
+    <p><strong>Implied value = TVL × category multiple × growth factor × no-token-age factor.</strong>
+    The category multiple is the median market-cap&nbsp;/&nbsp;TVL of the protocols in the same category whose token already trades (overall median when a category has fewer than three trading comparables, clamped 0.02–3.00).
+    The growth factor comes from the protocol’s own 7-day TVL change; the age factor from how long it has run with no token recorded, up to 1.25× at four years.
+    Nothing here is a hardcoded list of names — every rank is computed from the snapshot’s own figures.</p>
+    <p class="fine">“Records no token” means DefiLlama’s record carries no token for the protocol; it is not proof that none exists.
+    Protocols whose token already trades (<span id="m-live">—</span>) and pre-token protocols that are a CEX, a bridge, a liquid-staking product or a wrapped / staked product of a trading token (<span id="m-side">—</span>) are set aside, never ranked.
+    Implied values are this entry’s own estimates, not predictions of whether or when a token is issued.</p>
+  </section>
+
+  <section class="controls" aria-label="Filter and sort the board">
+    <label>Search <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off"></label>
+    <label>Tier
+      <select id="tier">
+        <option value="">All tiers</option>
+        <option value="watchlist">Watchlist — the house floor</option>
+        <option value="early">Early — below the floor</option>
+        <option value="versioned">Versioned name</option>
+      </select>
+    </label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Sort by
+      <select id="sort">
+        <option value="value">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day change</option>
+        <option value="age">Days with no token</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </label>
+    <button id="dir" type="button" title="Flip sort direction">↓ Desc</button>
+    <p class="count" id="count">—</p>
+  </section>
+
+  <section id="detail" class="detail" hidden aria-label="Protocol detail"></section>
+
+  <section aria-label="The board">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="value" class="num">#</th>
+          <th data-sort="name">Protocol</th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th data-sort="tvl" class="num">TVL</th>
+          <th data-sort="growth" class="num">7d</th>
+          <th data-sort="age" class="num">No-token days</th>
+          <th data-sort="value" class="num">Implied value</th>
+          <th>Tier</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click any row for its detail view and farm plan. Every row carries six concrete steps with amounts and times.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Token Launch Radar — built for make.fun’s “Build the best token launch radar” bounty. Data: the sealed DefiLlama snapshot of 2026-11-14. A board’s implied value is the entry’s own claim, never one make.fun makes.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

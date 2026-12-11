@@ -1,0 +1,85 @@
+/* Token Launch Radar — dark navy board, teal accent, amber value. */
+:root {
+  --bg: #0c1424;
+  --panel: #111d33;
+  --panel2: #16263f;
+  --line: #22375a;
+  --text: #e8eef7;
+  --muted: #9db0cc;
+  --accent: #2dd4bf;
+  --amber: #fbbf24;
+  --green: #4ade80;
+  --red: #f87171;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.top { background: linear-gradient(135deg, #0e1e3a, #123a3a 70%, #0e2a33); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 28px 20px 22px; display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; }
+.kicker { margin: 0 0 6px; color: var(--accent); font-size: 12px; letter-spacing: .14em; font-weight: 700; }
+h1 { margin: 0; font-size: 38px; line-height: 1.05; letter-spacing: -.01em; }
+.sub { margin: 8px 0 0; color: var(--muted); max-width: 620px; font-size: 16px; }
+.stats { display: flex; gap: 10px; margin: 0; flex-wrap: wrap; }
+.stats div { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; min-width: 108px; }
+.stats dt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.stats dd { margin: 2px 0 0; font-size: 20px; font-weight: 800; color: #fff; }
+main { max-width: 1180px; margin: 0 auto; padding: 18px 20px 30px; }
+.model { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.model h2 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
+.model p { margin: 6px 0; }
+.model .fine { color: var(--muted); font-size: 13px; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin: 16px 0 12px; }
+.controls label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
+.controls input, .controls select, .controls button {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px;
+}
+.controls input { min-width: 210px; }
+.controls button { cursor: pointer; font-weight: 700; color: var(--accent); }
+.controls button:hover { border-color: var(--accent); }
+.count { margin: 0 0 0 auto; align-self: center; color: var(--muted); font-size: 13px; }
+.detail { background: var(--panel); border: 1px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin: 4px 0 16px; }
+.detail h2 { margin: 0; font-size: 24px; }
+.detail h2 .ticker { color: var(--muted); font-size: 15px; font-weight: 600; }
+.detail .facts { display: flex; gap: 22px; flex-wrap: wrap; margin: 12px 0; }
+.detail .facts div b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.detail .facts div span { font-size: 18px; font-weight: 800; }
+.detail .formula { background: var(--panel2); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.detail .formula code { color: var(--amber); font-weight: 700; }
+.detail h3 { margin: 16px 0 6px; font-size: 15px; color: var(--accent); }
+.detail ol { margin: 0; padding-left: 22px; }
+.detail ol li { margin: 8px 0; }
+.detail ol li b { color: var(--amber); }
+.detail .note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+.detail .close { float: right; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--panel2); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); cursor: pointer; white-space: nowrap; }
+thead th:hover { color: var(--accent); }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr.sel { background: #1a2c49; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rank { font-weight: 800; color: var(--amber); }
+.name b { display: block; font-size: 15px; }
+.name span { color: var(--muted); font-size: 12px; }
+.cat { color: var(--muted); font-size: 13px; }
+.chains { color: var(--muted); font-size: 13px; max-width: 180px; }
+.value { font-weight: 800; color: var(--amber); }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+.badge.watchlist { background: #134e4a; color: #5eead4; }
+.badge.early { background: #1e3a5f; color: #93c5fd; }
+.badge.versioned { background: #451a03; color: #fdba74; }
+.hint { color: var(--muted); font-size: 13px; }
+footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 26px; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) {
+  h1 { font-size: 28px; }
+  .chains { display: none; }
+  th:nth-child(4), td:nth-child(4) { display: none; }
+}
