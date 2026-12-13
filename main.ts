@@ -60,7 +60,9 @@ function copyFiles(from: string, to: string): string[] {
   if (!existsSync(from)) return [];
   mkdirSync(to, { recursive: true });
   const copied: string[] = [];
-  for (const name of readdirSync(from)) {
+  // Sorted: readdir order is filesystem-dependent, and the dossier built
+  // from these copies must be byte-identical on every run.
+  for (const name of readdirSync(from).sort()) {
     if (name.startsWith('.')) continue;
     const path = join(from, name);
     if (!statSync(path).isFile()) continue;
@@ -81,6 +83,13 @@ if (shots.length !== 3) {
 for (const name of shots) {
   if (!IMAGE_NAME.test(name)) {
     process.stderr.write(`token radar: screenshots/${name}: a name is letters, digits and . _ -, 1 to 128 characters\n`);
+    process.exit(1);
+  }
+  const bytes = statSync(join(out, 'screenshots', name)).size;
+  if (bytes > SCREENSHOT_CAPS.max_bytes) {
+    process.stderr.write(
+      `token radar: screenshots/${name} is ${bytes} bytes: the gate caps a screenshot at ${SCREENSHOT_CAPS.max_bytes}\n`,
+    );
     process.exit(1);
   }
 }
